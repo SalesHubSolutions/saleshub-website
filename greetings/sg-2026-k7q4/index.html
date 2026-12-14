@@ -2,84 +2,224 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#001A66">
 <title>Season's Greetings from SalesHub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-  :root{--klein:#002FA7;--klein-deep:#001A66;--klein-mid:#1F4FCC;--sky:#EAF0FF;--ink:#0F1A3D;--muted:#5A6787;--white:#fff}
+  :root{--klein:#002FA7;--klein-deep:#001A66;--night:#000C33;--klein-mid:#1F4FCC;--snow:#F4F7FF;--ink:#0F1A3D;--muted:#5A6787;--warm:#FFC56E;--white:#fff}
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:var(--sky)}
+  html,body{background:var(--snow)}
   body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
-  .hero{position:relative;overflow:hidden;min-height:80vh;display:flex;align-items:center;justify-content:center;text-align:center;
-    background:radial-gradient(1200px 640px at 50% 110%, var(--klein-mid) 0%, var(--klein) 45%, var(--klein-deep) 100%);color:var(--white);padding:96px 24px 130px}
-  .hero::after{content:"";position:absolute;inset:auto 0 -1px 0;height:130px;background:linear-gradient(to bottom, rgba(234,240,255,0), var(--sky))}
-  .ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.08);left:50%;top:50%;transform:translate(-50%,-50%)}
-  .ring.r1{width:780px;height:780px}
-  .ring.r2{width:1120px;height:1120px;border-color:rgba(255,255,255,.05)}
-  .snow{position:absolute;inset:0;pointer-events:none}
-  .flake{position:absolute;top:-12px;border-radius:50%;background:rgba(255,255,255,.75);animation:fall linear infinite}
-  @keyframes fall{to{transform:translate3d(var(--drift),110vh,0)}}
-  @media (prefers-reduced-motion: reduce){.flake{display:none}}
-  .hero-inner{position:relative;z-index:2;max-width:780px}
-  .sg-logo{display:block;margin:0 auto;height:64px;width:auto;max-width:320px}
-  .sg-fallback{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:26px}
-  .kicker{margin-top:34px;font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75)}
-  h1{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:clamp(42px,7.5vw,80px);line-height:1.04;letter-spacing:-.015em;margin-top:14px}
-  main{position:relative;z-index:3;max-width:680px;margin:-80px auto 0;padding:0 20px 56px}
-  .card{background:var(--white);border-radius:22px;padding:clamp(30px,5vw,56px);text-align:center;
-    box-shadow:0 30px 80px -30px rgba(0,47,167,.35),0 2px 0 rgba(0,47,167,.04)}
-  .card p{font-size:19px}
-  .card p+p{margin-top:16px}
-  .sign{margin-top:30px !important;font-family:"IBM Plex Serif",Georgia,serif;font-weight:500;font-size:22px !important;color:var(--klein);line-height:1.4}
-  footer{max-width:680px;margin:0 auto;padding:8px 20px 56px;text-align:center;color:var(--muted);font-size:14px}
-  footer .wm{font-weight:600;color:var(--klein);font-size:16px}
+
+  /* ---------- The night scene ---------- */
+  .scene{position:relative;overflow:hidden;height:100vh;height:100svh;min-height:560px;
+    background:linear-gradient(180deg,var(--night) 0%,var(--klein-deep) 38%,var(--klein) 72%,var(--klein-mid) 100%);color:var(--white)}
+  .scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #land{z-index:2}
+  #sky{z-index:3;pointer-events:none}
+
+  /* The moon: a year come full circle, with a 22° ice-crystal halo */
+  .moon{position:absolute;z-index:1;right:12%;top:13%;width:clamp(70px,9vw,118px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 38% 36%,#FFFFFF 0%,#F3F6FF 45%,#D9E3FF 100%);
+    box-shadow:0 0 40px 10px rgba(220,230,255,.35),0 0 140px 50px rgba(120,155,255,.22)}
+  .moon::before{content:"";position:absolute;inset:-120%;border-radius:50%;
+    border:1px solid rgba(225,235,255,.16);box-shadow:0 0 30px rgba(200,215,255,.08) inset,0 0 30px rgba(200,215,255,.06)}
+  .moon::after{content:"";position:absolute;inset:-8%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0) 60%,rgba(255,255,255,.08) 70%,rgba(255,255,255,0) 78%)}
+
+  .copy{position:absolute;z-index:4;left:0;right:0;top:clamp(28px,7vh,80px);text-align:center;padding:0 22px}
+  .copy > *{opacity:0;transform:translateY(14px);animation:rise 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+  .sg-logo{display:block;margin:0 auto;height:clamp(36px,5.5vh,56px);width:auto;max-width:280px;animation-delay:.2s !important}
+  .sg-fallback{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:20px;animation-delay:.2s !important}
+  .kicker{margin-top:clamp(16px,3.2vh,34px);font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.72);animation-delay:.7s !important}
+  h1{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:clamp(36px,min(7vw,7.4vh),78px);line-height:1.04;letter-spacing:-.015em;margin-top:10px;
+    text-shadow:0 4px 40px rgba(0,12,51,.45);animation-delay:1.1s !important}
+  .note{display:block;max-width:560px;margin:clamp(14px,2.8vh,30px) auto 0;background:#fff;color:var(--ink);border-radius:20px;
+    padding:clamp(18px,3.2vh,36px) clamp(20px,4vw,44px);font-size:clamp(14.5px,min(2vw,2.25vh),18px);line-height:1.55;
+    box-shadow:0 30px 80px -30px rgba(0,12,51,.6),0 0 0 1px rgba(255,255,255,.4);animation-delay:1.6s !important}
+  .note p+p{margin-top:.6em}
+  .note .sign{margin-top:clamp(12px,2.2vh,22px);font-family:"IBM Plex Serif",Georgia,serif;font-weight:500;font-size:1.18em;color:var(--klein);line-height:1.35}
+  @keyframes rise{to{opacity:1;transform:none}}
+  footer{position:absolute;z-index:5;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));padding:0 16px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+  footer .wm{font-weight:600;color:var(--klein)}
   footer a{color:var(--klein);text-decoration:none}
   footer a:hover{text-decoration:underline}
+  footer .br::after{content:","}
+  @media (max-width:640px){.moon{right:12%;top:70%;width:54px} footer{font-size:11.5px} footer .br{display:block} footer .br::after{content:""}}
+
+  @media (prefers-reduced-motion: reduce){
+    .copy > *{animation:none;opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
-<section class="hero" aria-label="Season's greetings">
-  <div class="ring r1"></div><div class="ring r2"></div>
-  <div class="snow" id="snow" aria-hidden="true"></div>
-  <div class="hero-inner">
+<section class="scene" aria-label="Season's greetings">
+  <div class="moon" aria-hidden="true"></div>
+  <canvas id="land" aria-hidden="true"></canvas>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="copy">
     <img class="sg-logo" id="sgLogo"
          src="https://www.safe-guardproducts.com/wp-content/uploads/2023/09/safe-guard-logo-white.svg"
          alt="Safe-Guard Products International">
     <div class="kicker">Season's Greetings</div>
     <h1>Merry Christmas<br>&amp; Happy New Year</h1>
+    <article class="note">
+      <p>Thank you for a wonderful year working together. It has been a real privilege for all of us at SalesHub, including the team that tests your releases.</p>
+      <p>We wish you and your families a joyful holiday season and a healthy, happy New Year.</p>
+      <p class="sign">With warm wishes,<br>SalesHub</p>
+    </article>
+    
   </div>
+  <footer>
+    <span class="wm">SalesHub, LLC</span> · 1853 Piedmont Rd NE, Suite 301<span class="br"></span> Marietta, GA 30066<br>
+    1 (833) 733-2468 · <a href="mailto:support@saleshub.info">support@saleshub.info</a> · <a href="https://saleshub.info">saleshub.info</a>
+  </footer>
 </section>
-<main>
-  <article class="card">
-    <p>Thank you for a wonderful year working together. It has been a real privilege for all of us at SalesHub, including the team that tests your releases.</p>
-    <p>We wish you and your families a joyful holiday season and a healthy, happy New Year.</p>
-    <p class="sign">With warm wishes,<br>SalesHub</p>
-  </article>
-</main>
-<footer>
-  <div class="wm">SalesHub</div>
-  <div>SalesHub, LLC · 1853 Piedmont Rd NE, Suite 301, Marietta, GA 30066</div>
-  <div>1 (833) 733-2468 · <a href="mailto:support@saleshub.info">support@saleshub.info</a> · <a href="https://saleshub.info">saleshub.info</a></div>
-</footer>
+
 <script>
-  (function(){
-    var logo=document.getElementById('sgLogo');
-    function fallback(){var d=document.createElement('div');d.className='sg-fallback';d.textContent='Safe-Guard Products International';logo.replaceWith(d);}
-    if(logo){logo.addEventListener('error',fallback); if(logo.complete && logo.naturalWidth===0) fallback();}
-    var box=document.getElementById('snow'); if(!box) return;
-    for(var i=0;i<42;i++){
-      var f=document.createElement('span'); var s=2+Math.random()*4;
-      f.className='flake'; f.style.width=s+'px'; f.style.height=s+'px';
-      f.style.left=(Math.random()*100)+'%'; f.style.opacity=(.35+Math.random()*.55).toFixed(2);
-      f.style.setProperty('--drift',(Math.random()*80-40)+'px');
-      f.style.animationDuration=(9+Math.random()*10)+'s'; f.style.animationDelay=(-Math.random()*18)+'s';
-      box.appendChild(f);
+(function(){
+  /* Logo fallback */
+  var logo=document.getElementById('sgLogo');
+  function fallback(){var d=document.createElement('div');d.className='sg-fallback';d.textContent='Safe-Guard Products International';logo.replaceWith(d);}
+  if(logo){logo.addEventListener('error',fallback); if(logo.complete && logo.naturalWidth===0) fallback();}
+
+  var scene=document.querySelector('.scene'), land=document.getElementById('land'), sky=document.getElementById('sky');
+  var lc=land.getContext('2d'), sc=sky.getContext('2d');
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,DPR=1, flakes=[], stars=[];
+
+  function rng(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
+  function ridge(x,base,amp,s){return base+amp*(Math.sin(x*0.0042+s)*0.6+Math.sin(x*0.011+s*2.1)*0.28+Math.sin(x*0.027+s*3.7)*0.12);}
+
+  function size(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=scene.clientWidth;H=scene.clientHeight;
+    [land,sky].forEach(function(c){c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);});
+    lc.setTransform(DPR,0,0,DPR,0,0);sc.setTransform(DPR,0,0,DPR,0,0);
+    drawLand();makeStars();makeFlakes();
+    if(reduce) frame(0,true);
+  }
+
+  /* ---------- Landscape: hills, snowy pines, one warm window ---------- */
+  function pine(x,g,h){
+    var tiers=4;
+    lc.fillStyle='#0A2370';
+    lc.fillRect(x-h*0.035,g-h*0.14,h*0.07,h*0.16);
+    for(var i=0;i<tiers;i++){
+      var t=i/tiers, top=g-h*(0.32+0.68*(i+1)/tiers), base=g-h*(0.12+0.7*t), half=h*(0.36-0.07*i);
+      lc.fillStyle='#0C2A80';
+      lc.beginPath();lc.moveTo(x,top);lc.lineTo(x+half,base);lc.lineTo(x-half,base);lc.closePath();lc.fill();
+      lc.fillStyle='rgba(244,247,255,.92)';
+      lc.beginPath();lc.moveTo(x,top);lc.lineTo(x+half*0.46,top+(base-top)*0.46);
+      lc.quadraticCurveTo(x,top+(base-top)*0.58,x-half*0.46,top+(base-top)*0.46);lc.closePath();lc.fill();
     }
-  })();
+  }
+  function cabin(x,g,s){
+    var glow=lc.createRadialGradient(x,g-s*0.4,0,x,g-s*0.4,s*2.6);
+    glow.addColorStop(0,'rgba(255,197,110,.45)');glow.addColorStop(1,'rgba(255,197,110,0)');
+    lc.fillStyle=glow;lc.beginPath();lc.arc(x,g-s*0.4,s*2.6,0,Math.PI*2);lc.fill();
+    lc.fillStyle='#0A2066';lc.fillRect(x-s*0.6,g-s*0.75,s*1.2,s*0.8);
+    lc.fillStyle='#0A2066';lc.fillRect(x+s*0.25,g-s*1.35,s*0.16,s*0.4);
+    lc.fillStyle='#F4F7FF';lc.beginPath();lc.moveTo(x-s*0.78,g-s*0.7);lc.lineTo(x,g-s*1.25);lc.lineTo(x+s*0.78,g-s*0.7);
+    lc.lineTo(x+s*0.6,g-s*0.62);lc.lineTo(x,g-s*1.05);lc.lineTo(x-s*0.6,g-s*0.62);lc.closePath();lc.fill();
+    lc.fillStyle='#FFC56E';lc.fillRect(x-s*0.32,g-s*0.52,s*0.24,s*0.24);lc.fillRect(x+s*0.1,g-s*0.52,s*0.24,s*0.24);
+  }
+  function drawLand(){
+    lc.clearRect(0,0,W,H);
+    var r=rng(20261225), x, step=6;
+    var scale=Math.max(0.7,Math.min(1.25,W/1100));
+    /* far ridge */
+    lc.fillStyle='rgba(150,175,245,.28)';lc.beginPath();lc.moveTo(0,H);
+    for(x=0;x<=W+step;x+=step)lc.lineTo(x,ridge(x,H*0.76,H*0.05,1.3));
+    lc.lineTo(W,H);lc.closePath();lc.fill();
+    /* far pines */
+    for(x=10;x<W;x+=18+r()*40){ if(r()<0.55) pine(x,ridge(x,H*0.76,H*0.05,1.3)+4,(26+r()*22)*scale*0.8); }
+    /* mid ridge */
+    var g1=lc.createLinearGradient(0,H*0.78,0,H);g1.addColorStop(0,'#D6E2FF');g1.addColorStop(1,'#B9CCFA');
+    lc.fillStyle=g1;lc.beginPath();lc.moveTo(0,H);
+    for(x=0;x<=W+step;x+=step)lc.lineTo(x,ridge(x,H*0.835,H*0.045,4.2));
+    lc.lineTo(W,H);lc.closePath();lc.fill();
+    /* cabin with warm windows: the gratitude in the cold */
+    var cx=W*(W<640?0.2:0.24); cabin(cx,ridge(cx,H*0.835,H*0.045,4.2)+3,30*scale);
+    /* mid pines (clustered, leaving room around the cabin) */
+    for(x=8;x<W;x+=14+r()*34){ if(Math.abs(x-cx)<60*scale) continue; if(r()<0.62) pine(x,ridge(x,H*0.835,H*0.045,4.2)+5,(44+r()*46)*scale); }
+    /* front snowfield */
+    var g2=lc.createLinearGradient(0,H*0.87,0,H);g2.addColorStop(0,'#FFFFFF');g2.addColorStop(1,'#F4F7FF');
+    lc.fillStyle=g2;lc.beginPath();lc.moveTo(0,H);
+    for(x=0;x<=W+step;x+=step)lc.lineTo(x,ridge(x,H*0.885,H*0.03,7.7));
+    lc.lineTo(W,H);lc.closePath();lc.fill();
+    /* a couple of near pines at the edges for depth */
+    pine(W*0.06,ridge(W*0.06,H*0.885,H*0.03,7.7)+8,120*scale);
+    pine(W*0.95,ridge(W*0.95,H*0.885,H*0.03,7.7)+8,140*scale);
+    /* moonlight sparkle on the snow */
+    for(var i=0;i<Math.floor(W/14);i++){var sx=r()*W, sy=ridge(sx,H*0.885,H*0.03,7.7)+6+r()*(H*0.08);
+      lc.fillStyle='rgba(170,195,255,'+(0.25+r()*0.4)+')';lc.fillRect(sx,sy,1.4,1.4);}
+  }
+
+  /* ---------- Stars and snowfall ---------- */
+  function makeStars(){
+    var r=rng(7);stars=[];
+    var n=Math.floor(W*H/9000);
+    for(var i=0;i<n;i++)stars.push({x:r()*W,y:r()*H*0.6,s:r()*1.2+0.3,p:r()*6.28,f:0.6+r()*1.6});
+  }
+  function flake(top){
+    var z=Math.random(); z=z*z;               /* most flakes far, a few near */
+    var big=z>0.82;
+    return {x:Math.random()*W, y:top?-20:Math.random()*H, z:z,
+      r:big?(5+Math.random()*7):(0.6+z*3.2), crystal:big&&Math.random()<0.7,
+      vy:0.25+z*1.25, ph:Math.random()*6.28, fr:0.4+Math.random()*0.9,
+      rot:Math.random()*6.28, vr:(Math.random()-.5)*0.02};
+  }
+  function makeFlakes(){
+    flakes=[];var n=Math.min(320,Math.floor(W*H/5200));
+    for(var i=0;i<n;i++)flakes.push(flake(false));
+  }
+  function crystal(f,a){
+    sc.save();sc.translate(f.x,f.y);sc.rotate(f.rot);
+    sc.strokeStyle='rgba(255,255,255,'+a+')';sc.lineWidth=Math.max(0.8,f.r*0.12);sc.lineCap='round';
+    for(var k=0;k<6;k++){
+      sc.rotate(Math.PI/3);sc.beginPath();
+      sc.moveTo(0,0);sc.lineTo(0,-f.r);
+      sc.moveTo(0,-f.r*0.55);sc.lineTo(-f.r*0.28,-f.r*0.8);sc.moveTo(0,-f.r*0.55);sc.lineTo(f.r*0.28,-f.r*0.8);
+      sc.stroke();
+    }
+    sc.restore();
+  }
+  var wind=0, windT=0, last=0, t=0;
+  scene.addEventListener('pointermove',function(e){var b=scene.getBoundingClientRect();windT=((e.clientX-b.left)/b.width-0.5)*1.6;});
+  scene.addEventListener('pointerleave',function(){windT=0;});
+
+  function frame(now,still){
+    var dt=still?1:Math.min(3,(now-last)/16.67||1);last=now;t+=dt*0.016;
+    wind+=(windT+Math.sin(t*0.23)*0.35-wind)*0.02*dt;
+    sc.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){var s=stars[i];
+      var a=still?0.6:0.35+0.45*(0.5+0.5*Math.sin(t*s.f+s.p));
+      sc.fillStyle='rgba(235,242,255,'+a.toFixed(3)+')';sc.beginPath();sc.arc(s.x,s.y,s.s,0,6.283);sc.fill();}
+    for(var j=0;j<flakes.length;j++){var f=flakes[j];
+      if(!still){
+        f.y+=f.vy*dt; f.x+=(Math.sin(t*f.fr+f.ph)*0.35+wind)*(0.3+f.z)*dt; f.rot+=f.vr*dt;
+        if(f.y>H+20){flakes[j]=flake(true);continue;}
+        if(f.x>W+20)f.x=-20; else if(f.x<-20)f.x=W+20;
+      }
+      var a=0.3+0.65*f.z;
+      if(f.crystal){crystal(f,Math.min(0.9,a));}
+      else if(f.r>3){var g=sc.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);
+        g.addColorStop(0,'rgba(255,255,255,'+(a*0.9).toFixed(3)+')');g.addColorStop(1,'rgba(255,255,255,0)');
+        sc.fillStyle=g;sc.beginPath();sc.arc(f.x,f.y,f.r,0,6.283);sc.fill();}
+      else{sc.fillStyle='rgba(255,255,255,'+a.toFixed(3)+')';sc.beginPath();sc.arc(f.x,f.y,f.r,0,6.283);sc.fill();}
+    }
+    if(!still)requestAnimationFrame(frame);
+  }
+
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(size,150);});
+  size();
+  if(!reduce)requestAnimationFrame(function(n){last=n;frame(n);});
+})();
 </script>
 </body>
 </html>
