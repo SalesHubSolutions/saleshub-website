@@ -23,12 +23,10 @@
   #land{z-index:2}
   #sky{z-index:3;pointer-events:none}
 
-  /* The moon: a year come full circle, with a 22° ice-crystal halo */
+  /* The moon */
   .moon{position:absolute;z-index:1;right:12%;top:13%;width:clamp(70px,9vw,118px);aspect-ratio:1;border-radius:50%;
     background:radial-gradient(circle at 38% 36%,#FFFFFF 0%,#F3F6FF 45%,#D9E3FF 100%);
     box-shadow:0 0 40px 10px rgba(220,230,255,.35),0 0 140px 50px rgba(120,155,255,.22)}
-  .moon::before{content:"";position:absolute;inset:-140%;border-radius:50%;
-    background:radial-gradient(circle,rgba(143,176,255,0) 52%,rgba(143,176,255,.05) 60%,rgba(199,213,255,.085) 63%,rgba(143,176,255,.035) 68%,rgba(143,176,255,0) 76%)}
 
   .copy{position:absolute;z-index:4;left:0;right:0;top:clamp(28px,7vh,80px);text-align:center;padding:0 22px}
   .copy > *{opacity:0;transform:translateY(14px);animation:rise 1.4s cubic-bezier(.2,.7,.2,1) forwards}
