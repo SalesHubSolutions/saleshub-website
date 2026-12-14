@@ -147,15 +147,15 @@
     /* cabin with warm windows: the gratitude in the cold */
     var cx=W*(W<640?0.2:0.24); cabin(cx,ridge(cx,H*0.835,H*0.045,4.2)+3,30*scale);
     /* mid pines (clustered, leaving room around the cabin) */
-    for(x=8;x<W;x+=14+r()*34){ if(Math.abs(x-cx)<60*scale) continue; if(r()<0.62) pine(x,ridge(x,H*0.835,H*0.045,4.2)+5,(44+r()*46)*scale,'#267A72'); }
+    for(x=8;x<W;x+=14+r()*34){ if(Math.abs(x-cx)<60*scale) continue; if(r()<0.62) pine(x,ridge(x,H*0.835,H*0.045,4.2)+5,(44+r()*46)*scale,'#1D635C'); }
     /* front snowfield */
     var g2=lc.createLinearGradient(0,H*0.87,0,H);g2.addColorStop(0,'#FFFFFF');g2.addColorStop(1,'#F4F7FF');
     lc.fillStyle=g2;lc.beginPath();lc.moveTo(0,H);
     for(x=0;x<=W+step;x+=step)lc.lineTo(x,ridge(x,H*0.885,H*0.03,7.7));
     lc.lineTo(W,H);lc.closePath();lc.fill();
     /* a couple of near pines at the edges for depth */
-    pine(W*0.06,ridge(W*0.06,H*0.885,H*0.03,7.7)+8,120*scale,'#17534D');
-    pine(W*0.95,ridge(W*0.95,H*0.885,H*0.03,7.7)+8,140*scale,'#17534D');
+    pine(W*0.06,ridge(W*0.06,H*0.885,H*0.03,7.7)+8,120*scale,'#103F3A');
+    pine(W*0.95,ridge(W*0.95,H*0.885,H*0.03,7.7)+8,140*scale,'#103F3A');
     /* moonlight sparkle on the snow */
     for(var i=0;i<Math.floor(W/14);i++){var sx=r()*W, sy=ridge(sx,H*0.885,H*0.03,7.7)+6+r()*(H*0.08);
       lc.fillStyle='rgba(170,195,255,'+(0.25+r()*0.4)+')';lc.fillRect(sx,sy,1.4,1.4);}
