@@ -214,84 +214,111 @@
   if(!reduce)requestAnimationFrame(function(n){last=n;frame(n);});
 })();
 
-/* ---------- "We Wish You a Merry Christmas" (traditional carol), played on chiming bells ---------- */
+/* ---------- "We Wish You a Merry Christmas" (traditional carol): bouncy waltz piano with sleigh bells ---------- */
 (function(){
   var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
-  var N={D4:62,E4:64,F4:65,'F#4':66,G4:67,A4:69,B4:71,C5:72,D5:74,E5:76,G3:55,C3:48,D3:50,E3:52,A3:57,B3:59};
-  /* [note, beats] in 3/4, quarter = 1 beat */
-  var A=[['D4',1],
-    ['G4',1],['G4',.5],['A4',.5],['G4',.5],['F#4',.5],
-    ['E4',1],['E4',1],['E4',1],
-    ['A4',1],['A4',.5],['B4',.5],['A4',.5],['G4',.5],
-    ['F#4',1],['D4',1],['D4',1],
-    ['B4',1],['B4',.5],['C5',.5],['B4',.5],['A4',.5],
-    ['G4',1],['E4',1],['D4',.5],['D4',.5],
-    ['E4',1],['A4',1],['F#4',1],
-    ['G4',2]];
-  var B=[['D4',1],
-    ['G4',1],['G4',1],['G4',1],
-    ['F#4',2],['F#4',1],
-    ['G4',1],['F#4',1],['E4',1],
-    ['D4',2],['A4',1],
-    ['B4',1],['A4',1],['G4',1],
-    ['D5',1],['D4',1],['D4',.5],['D4',.5],
-    ['E4',1],['A4',1],['F#4',1],
-    ['G4',2]];
-  /* bass roots, one per bar, following the melody bars above */
-  var bassA=['G3','C3','A3','D3','E3','C3','D3','G3'], bassB=['G3','D3','G3','D3','G3','B3','D3','G3'];
-  var song=[], bars=[];
-  function add(seq,bass){var t0=song.length?song[song.length-1].t+song[song.length-1].d:0; var t=t0;
-    seq.forEach(function(n){song.push({m:N[n[0]],t:t,d:n[1]});t+=n[1];});
-    for(var i=0;i<bass.length;i++)bars.push({m:N[bass[i]],t:t0+1+i*3});}
-  add(A,bassA);add(A,bassA);add(B,bassB);add(A,bassA);
-  var LEN=song[song.length-1].t+song[song.length-1].d+3, BEAT=60/132;
+  var NM={C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,Bb:10,B:11};
+  function m(n){var x=n.match(/^([A-G][#b]?)(\d)$/);return NM[x[1]]+12*(+x[2]+1);}
+  function ms(a){return a.split(' ').map(m);}
 
-  var ctx=null, master, wet, playing=false, start=0, idx=0, bidx=0, loop=0, timer=null;
-  function hz(m){return 440*Math.pow(2,(m-69)/12);}
-  function setup(){
-    ctx=new AC(); master=ctx.createGain(); master.gain.value=0; master.connect(ctx.destination);
-    var len=ctx.sampleRate*2.6, ir=ctx.createBuffer(2,len,ctx.sampleRate);
-    for(var c=0;c<2;c++){var d=ir.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);}
-    var rev=ctx.createConvolver(); rev.buffer=ir; wet=ctx.createGain(); wet.gain.value=.35; wet.connect(rev); rev.connect(master);
+  /* melody: [note, beats], 3/4, pickup of one beat */
+  var A=[['D4',1],['G4',1],['G4',.5],['A4',.5],['G4',.5],['F#4',.5],['E4',1],['E4',1],['E4',1],
+    ['A4',1],['A4',.5],['B4',.5],['A4',.5],['G4',.5],['F#4',1],['D4',1],['D4',1],
+    ['B4',1],['B4',.5],['C5',.5],['B4',.5],['A4',.5],['G4',1],['E4',1],['D4',.5],['D4',.5],
+    ['E4',1],['A4',1],['F#4',1],['G4',2]];
+  var B=[['D4',1],['G4',1],['G4',1],['G4',1],['F#4',2],['F#4',1],['G4',1],['F#4',1],['E4',1],['D4',2],['A4',1],
+    ['B4',1],['A4',1],['G4',1],['D5',1],['D4',1],['D4',.5],['D4',.5],['E4',1],['A4',1],['F#4',1],['G4',2]];
+  /* harmony per bar: [bass, chord] or split bar [[bass,chord],[bass,chord]] (beats 1-2 / beat 3) */
+  var G=['G2','G3 B3 D4'],C=['C3','G3 C4 E4'],A7=['A2','C#4 E4 G4'],D7=['D3','F#3 A3 C4'],B7=['B2','A3 B3 D#4'],
+      Em=['E3','G3 B3 E4'],D=['D3','F#3 A3 D4'],Am=['A2','A3 C4 E4'];
+  var hA=[G,C,A7,D7,B7,Em,[C,D7],G], hB=[G,D,Em,D,G,C,[Am,D7],G];
+
+  var BPM=150, BEAT=60/BPM, ev=[], T=0;
+  function section(mel,harm,o){
+    o=o||{}; var tr=o.tr||0, t=T;
+    mel.forEach(function(n){
+      var on=((t-T)-1)%3===0;
+      ev.push({k:'p',t:t,m:m(n[0])+tr+(o.up?12:0),d:n[1],v:on?.95:.72});
+      if(o.oct)ev.push({k:'p',t:t,m:m(n[0])+tr+24,d:n[1],v:on?.45:.32});
+      t+=n[1];
+    });
+    harm.forEach(function(h,i){
+      var b=T+1+i*3, parts=Array.isArray(h[0])?h:[h,h];
+      ev.push({k:'p',t:b,m:m(parts[0][0])+tr,d:1,v:.7});
+      ev.push({k:'c',t:b+1,ns:ms(parts[0][1]).map(function(x){return x+tr;}),v:.42});
+      ev.push({k:'c',t:b+2,ns:ms(parts[1][1]).map(function(x){return x+tr;}),v:.42,b:parts[1]!==parts[0]?m(parts[1][0])+tr:null});
+      if(o.bells){ev.push({k:'j',t:b,v:.55});ev.push({k:'j',t:b+1,v:.3});ev.push({k:'j',t:b+1.5,v:.2});ev.push({k:'j',t:b+2,v:.3});ev.push({k:'j',t:b+2.5,v:.2});}
+    });
+    T=t;
   }
-  function bell(m,t,dur,vol){
-    var f=hz(m), out=ctx.createGain(); out.connect(master); out.connect(wet);
-    [[1,1],[2,.32],[3.01,.12],[4.2,.05]].forEach(function(p){
-      var o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=f*p[0];
-      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol*p[1],t+.006);
-      g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.6,dur*1.6)/(p[0]*.6+.4));
-      o.connect(g); g.connect(out); o.start(t); o.stop(t+2.2);
+  section(A,hA);                       /* 1: simple and warm */
+  section(A,hA,{oct:1,bells:1});       /* 2: sparkle on top, sleigh bells join */
+  section(B,hB,{oct:1,bells:1});       /* 3: "Good tidings..." */
+  section(A,hA,{tr:2,oct:1,bells:1});  /* 4: lift up a key for the big finish */
+  /* finale: rolled A major chord up the keyboard, then a bell shake */
+  ms('A2 E3 A3 C#4 E4 A4 C#5 E5 A5').forEach(function(x,i){ev.push({k:'p',t:T+i*0.12,m:x,d:3,v:.6+i*.03});});
+  ev.push({k:'j',t:T,v:.7});ev.push({k:'j',t:T+.5,v:.5});ev.push({k:'j',t:T+1,v:.35});
+  var LEN=T+5; ev.sort(function(a,b){return a.t-b.t;});
+
+  var ctx, master, wet, bufs={}, keys=[], noise, idx=0, loop=0, start=0, timer=null, started=false, ready=false;
+  function setup(){
+    ctx=new AC();
+    var comp=ctx.createDynamicsCompressor(); comp.threshold.value=-16; comp.ratio.value=4; comp.attack.value=.005; comp.release.value=.2; comp.connect(ctx.destination);
+    master=ctx.createGain(); master.gain.value=0; master.connect(comp);
+    var len=ctx.sampleRate*2.2, ir=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(var c=0;c<2;c++){var d=ir.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
+    var rev=ctx.createConvolver(); rev.buffer=ir; wet=ctx.createGain(); wet.gain.value=.22; wet.connect(rev); rev.connect(master);
+    noise=ctx.createBuffer(1,ctx.sampleRate*.4,ctx.sampleRate); var nd=noise.getChannelData(0); for(var j=0;j<nd.length;j++)nd[j]=Math.random()*2-1;
+  }
+  function b64(s){var bin=atob(s.split(',')[1]),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer;}
+  function load(){
+    var src=window.SH_PIANO||{}, names=Object.keys(src), left=names.length;
+    names.forEach(function(k){
+      var done=function(buf){bufs[k]=buf; if(--left===0){keys=Object.keys(bufs).map(Number).sort(function(a,b){return a-b;});ready=true;begin();}};
+      var p=ctx.decodeAudioData(b64(src[k]),done,function(){if(--left===0){keys=Object.keys(bufs).map(Number);ready=keys.length>0;begin();}});
+      if(p&&p.catch)p.catch(function(){});
     });
   }
-  function bass(m,t){
-    var o=ctx.createOscillator(), g=ctx.createGain(); o.type='triangle'; o.frequency.value=hz(m);
-    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.09,t+.03); g.gain.exponentialRampToValueAtTime(.0001,t+BEAT*2.8);
-    o.connect(g); g.connect(master); g.connect(wet); o.start(t); o.stop(t+BEAT*3);
+  function note(mm,t,dur,vel){
+    var best=keys[0]; for(var i=0;i<keys.length;i++)if(Math.abs(keys[i]-mm)<Math.abs(best-mm))best=keys[i];
+    var s=ctx.createBufferSource(); s.buffer=bufs[best]; s.playbackRate.value=Math.pow(2,(mm-best)/12);
+    var g=ctx.createGain(), end=t+Math.max(.18,dur);
+    g.gain.setValueAtTime(vel,t); g.gain.setValueAtTime(vel,end); g.gain.exponentialRampToValueAtTime(.001,end+.35);
+    var pan=ctx.createStereoPanner?ctx.createStereoPanner():null;
+    s.connect(g); if(pan){pan.pan.value=Math.max(-.5,Math.min(.5,(mm-62)/40));g.connect(pan);pan.connect(master);pan.connect(wet);} else {g.connect(master);g.connect(wet);}
+    s.start(t); s.stop(end+.4);
+  }
+  function jingle(t,v){
+    for(var i=0;i<4;i++){
+      var s=ctx.createBufferSource(); s.buffer=noise; var f=ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=7000+Math.random()*4000; f.Q.value=6;
+      var g=ctx.createGain(), at=t+i*.012+Math.random()*.008;
+      g.gain.setValueAtTime(0,at); g.gain.linearRampToValueAtTime(v*.55,at+.003); g.gain.exponentialRampToValueAtTime(.001,at+.12+Math.random()*.08);
+      s.connect(f); f.connect(g); g.connect(master); g.connect(wet); s.start(at,Math.random()*.2); s.stop(at+.25);
+    }
   }
   function tick(){
-    var ahead=ctx.currentTime+.25;
+    var ahead=ctx.currentTime+.3;
     while(true){
-      var n=song[idx], at=start+(loop*LEN+n.t)*BEAT;
-      if(at>ahead)break; bell(n.m,at,n.d*BEAT,.16); idx++;
-      if(idx>=song.length){idx=0;bidx=0;loop++;}
+      var e=ev[idx], at=start+(loop*LEN+e.t)*BEAT; if(at>ahead)break;
+      if(e.k==='p')note(e.m,at,e.d*BEAT*.92,e.v*.55);
+      else if(e.k==='c'){e.ns.forEach(function(x){note(x,at,BEAT*.32,e.v*.5);}); if(e.b)note(e.b,at,BEAT*.8,.38);}
+      else jingle(at,e.v);
+      if(++idx>=ev.length){idx=0;loop++;}
     }
-    while(bidx<bars.length){var b=bars[bidx], bt=start+(loop*LEN+b.t)*BEAT; if(bt>ahead)break; bass(b.m,bt); bidx++;}
   }
-  var started=false;
   function begin(){
-    if(started||ctx.state!=='running')return; started=true;
-    start=ctx.currentTime+.15; idx=0; bidx=0; loop=0;
-    master.gain.setValueAtTime(0,ctx.currentTime); master.gain.linearRampToValueAtTime(.8,ctx.currentTime+1.5);
-    timer=setInterval(tick,60); tick();
+    if(started||!ready||ctx.state!=='running')return; started=true;
+    start=ctx.currentTime+.15; idx=0; loop=0;
+    master.gain.setValueAtTime(0,ctx.currentTime); master.gain.linearRampToValueAtTime(2.2,ctx.currentTime+1.2);
+    timer=setInterval(tick,50); tick();
   }
   function wake(){ if(document.hidden)return; var r=ctx.resume(); if(r&&r.then)r.then(begin); else begin(); }
-  setup();
-  ctx.onstatechange=begin;
+  setup(); ctx.onstatechange=begin;
+  var s=document.createElement('script'); s.src='piano.js'; s.async=true; s.onload=load; document.head.appendChild(s);
   wake();
-  ['pointerdown','touchend','click','keydown'].forEach(function(ev){
-    window.addEventListener(ev,function(){ if(ctx.state!=='running')wake(); },{passive:true});
+  ['pointerdown','touchend','click','keydown'].forEach(function(evn){
+    window.addEventListener(evn,function(){ if(ctx.state!=='running')wake(); },{passive:true});
   });
-  /* quiet while the tab is hidden, carry on when they come back */
   document.addEventListener('visibilitychange',function(){
     if(document.hidden){ if(ctx.state==='running')ctx.suspend(); } else if(started){ ctx.resume(); } else { wake(); }
   });
