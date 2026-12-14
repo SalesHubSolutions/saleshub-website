@@ -30,9 +30,8 @@
 
   .copy{position:absolute;z-index:4;left:0;right:0;top:clamp(28px,7vh,80px);text-align:center;padding:0 22px}
   .copy > *{opacity:0;transform:translateY(14px);animation:rise 1.4s cubic-bezier(.2,.7,.2,1) forwards}
-  .sg-logo{display:block;margin:0 auto;height:clamp(36px,5.5vh,56px);width:auto;max-width:280px;animation-delay:.2s !important}
-  .sg-fallback{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:20px;animation-delay:.2s !important}
-  .kicker{margin-top:clamp(16px,3.2vh,34px);font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.72);animation-delay:.7s !important}
+  .wordmark{font-weight:600;font-size:clamp(20px,3vh,26px);letter-spacing:-.01em;color:#fff;animation-delay:.2s !important}
+  .kicker{margin-top:clamp(16px,3.2vh,34px);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.78);animation-delay:.7s !important}
   h1{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:clamp(36px,min(7vw,7.4vh),78px);line-height:1.04;letter-spacing:-.015em;margin-top:10px;
     text-shadow:0 4px 40px rgba(0,12,51,.45);animation-delay:1.1s !important}
   .note{display:block;max-width:560px;margin:clamp(24px,4.6vh,50px) auto 0;border-radius:20px;
@@ -50,7 +49,7 @@
   footer a{color:var(--klein);text-decoration:none}
   footer a:hover{text-decoration:underline}
   footer .br::after{content:","}
-  @media (max-width:640px){.moon{right:12%;top:70%;width:54px} footer{font-size:11.5px} footer .br{display:block} footer .br::after{content:""}}
+  @media (max-width:640px){.kicker{font-size:10.5px;letter-spacing:.12em} .moon{right:12%;top:70%;width:54px} footer{font-size:11.5px} footer .br{display:block} footer .br::after{content:""}}
 
   @media (prefers-reduced-motion: reduce){
     .copy > *{animation:none;opacity:1;transform:none}
@@ -63,10 +62,8 @@
   <canvas id="land" aria-hidden="true"></canvas>
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="copy">
-    <img class="sg-logo" id="sgLogo"
-         src="https://www.safe-guardproducts.com/wp-content/uploads/2023/09/safe-guard-logo-white.svg"
-         alt="Safe-Guard Products International">
-    <div class="kicker">Season's Greetings</div>
+    <div class="wordmark">SalesHub</div>
+    <div class="kicker">Season's Greetings to our friends at Safe-Guard</div>
     <h1>Merry Christmas<br>&amp; Happy New Year</h1>
     <article class="note">
       <p>Thank you for a wonderful year working together. It has been a real privilege for all of us at SalesHub, including the team that tests your releases.</p>
@@ -83,11 +80,6 @@
 
 <script>
 (function(){
-  /* Logo fallback */
-  var logo=document.getElementById('sgLogo');
-  function fallback(){var d=document.createElement('div');d.className='sg-fallback';d.textContent='Safe-Guard Products International';logo.replaceWith(d);}
-  if(logo){logo.addEventListener('error',fallback); if(logo.complete && logo.naturalWidth===0) fallback();}
-
   var scene=document.querySelector('.scene'), land=document.getElementById('land'), sky=document.getElementById('sky');
   var lc=land.getContext('2d'), sc=sky.getContext('2d');
   var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
