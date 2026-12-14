@@ -25,8 +25,9 @@
 
   /* The moon */
   .moon{position:absolute;z-index:1;right:12%;top:13%;width:clamp(70px,9vw,118px);aspect-ratio:1;border-radius:50%;
-    background:radial-gradient(circle at 38% 36%,#FFFFFF 0%,#F3F6FF 45%,#D9E3FF 100%);
-    box-shadow:0 0 40px 10px rgba(220,230,255,.35),0 0 140px 50px rgba(120,155,255,.22)}
+    background:radial-gradient(circle at 38% 36%,#FFFFFF 0%,#F3F6FF 45%,#D9E3FF 100%);box-shadow:0 0 24px 4px rgba(220,230,255,.35)}
+  .moon::before{content:"";position:absolute;inset:-160%;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(210,222,255,.30) 0%,rgba(143,176,255,.14) 22%,rgba(61,107,240,.06) 42%,rgba(61,107,240,0) 68%)}
 
   .copy{position:absolute;z-index:4;left:0;right:0;top:clamp(28px,7vh,80px);text-align:center;padding:0 22px}
   .copy > *{opacity:0;transform:translateY(14px);animation:rise 1.4s cubic-bezier(.2,.7,.2,1) forwards}
@@ -41,6 +42,7 @@
   @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
     .note{background:rgba(255,255,255,.98);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
   }
+  .note p{text-wrap:balance}
   .note p+p{margin-top:.6em}
   .note .sign{margin-top:clamp(12px,2.2vh,22px);font-family:"IBM Plex Serif",Georgia,serif;font-weight:500;font-size:1.18em;color:var(--klein);line-height:1.35}
   @keyframes rise{to{opacity:1;transform:none}}
