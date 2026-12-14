@@ -51,6 +51,16 @@
   footer .br::after{content:","}
   @media (max-width:640px){.kicker{font-size:17px;line-height:1.45} .kicker .kb{display:block} .note{padding:20px 20px;margin-top:22px} h1{font-size:clamp(34px,9.6vw,44px)} .moon{right:12%;top:70%;width:54px} footer{font-size:11.5px} footer .br{display:block} footer .br::after{content:""}}
 
+  .music{position:absolute;z-index:7;top:max(14px,env(safe-area-inset-top));right:14px;display:inline-flex;align-items:center;gap:8px;
+    padding:9px 15px 9px 12px;border-radius:999px;border:1px solid rgba(199,213,255,.35);background:rgba(4,11,38,.35);color:#fff;
+    font:500 14px/1 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s}
+  .music:hover{background:rgba(61,107,240,.35)}
+  .music svg{width:16px;height:16px}
+  .music .bars{display:none;gap:2px;align-items:flex-end;height:14px}
+  .music .bars i{display:block;width:3px;background:#fff;border-radius:1px;animation:eq 1s ease-in-out infinite}
+  .music .bars i:nth-child(2){animation-delay:-.4s}.music .bars i:nth-child(3){animation-delay:-.7s}
+  @keyframes eq{0%,100%{height:4px}50%{height:14px}}
+  .music.on .note-ic{display:none}.music.on .bars{display:inline-flex}
   @media (prefers-reduced-motion: reduce){
     .copy > *{animation:none;opacity:1;transform:none}
   }
@@ -61,6 +71,11 @@
   <div class="moon" aria-hidden="true"></div>
   <canvas id="land" aria-hidden="true"></canvas>
   <canvas id="sky" aria-hidden="true"></canvas>
+  <button class="music" id="music" type="button" aria-pressed="false">
+    <svg class="note-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.5l12-2.5v12.5a3 3 0 1 1-2-2.83V7.1l-8 1.67v9.73z"/></svg>
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="lbl">Play music</span>
+  </button>
   <div class="copy">
     <div class="wordmark">SalesHub</div>
     <div class="kicker">Season's Greetings<span class="kb"> </span>to our friends at Safe-Guard</div>
@@ -212,6 +227,87 @@
   var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(size,150);});
   size();
   if(!reduce)requestAnimationFrame(function(n){last=n;frame(n);});
+})();
+
+/* ---------- "We Wish You a Merry Christmas" (traditional carol), played on chiming bells ---------- */
+(function(){
+  var btn=document.getElementById('music'); if(!btn) return;
+  var lbl=btn.querySelector('.lbl');
+  var AC=window.AudioContext||window.webkitAudioContext; if(!AC){btn.remove();return;}
+  var N={D4:62,E4:64,F4:65,'F#4':66,G4:67,A4:69,B4:71,C5:72,D5:74,E5:76,G3:55,C3:48,D3:50,E3:52,A3:57,B3:59};
+  /* [note, beats] in 3/4, quarter = 1 beat */
+  var A=[['D4',1],
+    ['G4',1],['G4',.5],['A4',.5],['G4',.5],['F#4',.5],
+    ['E4',1],['E4',1],['E4',1],
+    ['A4',1],['A4',.5],['B4',.5],['A4',.5],['G4',.5],
+    ['F#4',1],['D4',1],['D4',1],
+    ['B4',1],['B4',.5],['C5',.5],['B4',.5],['A4',.5],
+    ['G4',1],['E4',1],['D4',.5],['D4',.5],
+    ['E4',1],['A4',1],['F#4',1],
+    ['G4',2]];
+  var B=[['D4',1],
+    ['G4',1],['G4',1],['G4',1],
+    ['F#4',2],['F#4',1],
+    ['G4',1],['F#4',1],['E4',1],
+    ['D4',2],['A4',1],
+    ['B4',1],['A4',1],['G4',1],
+    ['D5',1],['D4',1],['D4',.5],['D4',.5],
+    ['E4',1],['A4',1],['F#4',1],
+    ['G4',2]];
+  /* bass roots, one per bar, following the melody bars above */
+  var bassA=['G3','C3','A3','D3','E3','C3','D3','G3'], bassB=['G3','D3','G3','D3','G3','B3','D3','G3'];
+  var song=[], bars=[];
+  function add(seq,bass){var t0=song.length?song[song.length-1].t+song[song.length-1].d:0; var t=t0;
+    seq.forEach(function(n){song.push({m:N[n[0]],t:t,d:n[1]});t+=n[1];});
+    for(var i=0;i<bass.length;i++)bars.push({m:N[bass[i]],t:t0+1+i*3});}
+  add(A,bassA);add(A,bassA);add(B,bassB);add(A,bassA);
+  var LEN=song[song.length-1].t+song[song.length-1].d+3, BEAT=60/132;
+
+  var ctx=null, master, wet, playing=false, start=0, idx=0, bidx=0, loop=0, timer=null;
+  function hz(m){return 440*Math.pow(2,(m-69)/12);}
+  function setup(){
+    ctx=new AC(); master=ctx.createGain(); master.gain.value=0; master.connect(ctx.destination);
+    var len=ctx.sampleRate*2.6, ir=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(var c=0;c<2;c++){var d=ir.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);}
+    var rev=ctx.createConvolver(); rev.buffer=ir; wet=ctx.createGain(); wet.gain.value=.35; wet.connect(rev); rev.connect(master);
+  }
+  function bell(m,t,dur,vol){
+    var f=hz(m), out=ctx.createGain(); out.connect(master); out.connect(wet);
+    [[1,1],[2,.32],[3.01,.12],[4.2,.05]].forEach(function(p){
+      var o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=f*p[0];
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol*p[1],t+.006);
+      g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.6,dur*1.6)/(p[0]*.6+.4));
+      o.connect(g); g.connect(out); o.start(t); o.stop(t+2.2);
+    });
+  }
+  function bass(m,t){
+    var o=ctx.createOscillator(), g=ctx.createGain(); o.type='triangle'; o.frequency.value=hz(m);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.09,t+.03); g.gain.exponentialRampToValueAtTime(.0001,t+BEAT*2.8);
+    o.connect(g); g.connect(master); g.connect(wet); o.start(t); o.stop(t+BEAT*3);
+  }
+  function tick(){
+    var ahead=ctx.currentTime+.25;
+    while(true){
+      var n=song[idx], at=start+(loop*LEN+n.t)*BEAT;
+      if(at>ahead)break; bell(n.m,at,n.d*BEAT,.16); idx++;
+      if(idx>=song.length){idx=0;bidx=0;loop++;}
+    }
+    while(bidx<bars.length){var b=bars[bidx], bt=start+(loop*LEN+b.t)*BEAT; if(bt>ahead)break; bass(b.m,bt); bidx++;}
+  }
+  function play(){
+    if(!ctx)setup(); ctx.resume();
+    start=ctx.currentTime+.15; idx=0; bidx=0; loop=0;
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value,ctx.currentTime); master.gain.linearRampToValueAtTime(.8,ctx.currentTime+1.2);
+    timer=setInterval(tick,60); tick(); playing=true; ui();
+  }
+  function stop(){
+    if(!ctx)return; clearInterval(timer); timer=null;
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value,ctx.currentTime); master.gain.linearRampToValueAtTime(0,ctx.currentTime+.5);
+    var c=ctx; setTimeout(function(){if(!playing)c.suspend();},700); playing=false; ui();
+  }
+  function ui(){btn.classList.toggle('on',playing);btn.setAttribute('aria-pressed',playing?'true':'false');lbl.textContent=playing?'Pause music':'Play music';}
+  btn.addEventListener('click',function(){playing?stop():play();});
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&playing)stop();});
 })();
 </script>
 </body>
