@@ -38,14 +38,14 @@
   h1{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:clamp(36px,min(7vw,7.4vh),78px);line-height:1.04;letter-spacing:-.015em;margin-top:10px;
     text-shadow:0 4px 40px rgba(0,12,51,.45);animation-delay:1.1s !important}
   .note{display:block;max-width:560px;margin:clamp(24px,4.6vh,50px) auto 0;border-radius:20px;
-    background:rgba(0,34,122,.55);color:#fff;
+    background:#fff;color:var(--ink);
     padding:clamp(18px,3.2vh,36px) clamp(20px,4vw,44px);font-size:clamp(14.5px,min(2vw,2.25vh),18px);line-height:1.6;
-    border:1px solid rgba(199,213,255,.28);box-shadow:0 30px 80px -30px rgba(4,11,38,.7),inset 0 1px 0 rgba(255,255,255,.18);animation-delay:1.6s !important}
+    box-shadow:0 30px 80px -30px rgba(4,11,38,.75),0 0 0 6px rgba(255,255,255,.08);animation-delay:1.6s !important}
   @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
-    .note{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(143,176,255,.07));-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+    .note{background:rgba(255,255,255,.98);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
   }
   .note p+p{margin-top:.6em}
-  .note .sign{margin-top:clamp(12px,2.2vh,22px);font-family:"IBM Plex Serif",Georgia,serif;font-weight:500;font-size:1.18em;color:#fff;line-height:1.35}
+  .note .sign{margin-top:clamp(12px,2.2vh,22px);font-family:"IBM Plex Serif",Georgia,serif;font-weight:500;font-size:1.18em;color:var(--klein);line-height:1.35}
   @keyframes rise{to{opacity:1;transform:none}}
   footer{position:absolute;z-index:5;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));padding:0 16px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
   footer .wm{font-weight:600;color:var(--klein)}
@@ -140,7 +140,7 @@
     for(x=0;x<=W+step;x+=step)lc.lineTo(x,ridge(x,H*0.76,H*0.05,1.3));
     lc.lineTo(W,H);lc.closePath();lc.fill();
     /* far pines */
-    for(x=10;x<W;x+=18+r()*40){ if(r()<0.55) pine(x,ridge(x,H*0.76,H*0.05,1.3)+4,(26+r()*22)*scale*0.8,'rgba(61,107,240,.8)'); }
+    for(x=10;x<W;x+=18+r()*40){ if(r()<0.55) pine(x,ridge(x,H*0.76,H*0.05,1.3)+4,(26+r()*22)*scale*0.8,'rgba(111,174,166,.85)'); }
     /* mid ridge */
     var g1=lc.createLinearGradient(0,H*0.78,0,H);g1.addColorStop(0,'#D6E2FF');g1.addColorStop(1,'#B9CCFA');
     lc.fillStyle=g1;lc.beginPath();lc.moveTo(0,H);
@@ -149,15 +149,15 @@
     /* cabin with warm windows: the gratitude in the cold */
     var cx=W*(W<640?0.2:0.24); cabin(cx,ridge(cx,H*0.835,H*0.045,4.2)+3,30*scale);
     /* mid pines (clustered, leaving room around the cabin) */
-    for(x=8;x<W;x+=14+r()*34){ if(Math.abs(x-cx)<60*scale) continue; if(r()<0.62) pine(x,ridge(x,H*0.835,H*0.045,4.2)+5,(44+r()*46)*scale,'#002FA7'); }
+    for(x=8;x<W;x+=14+r()*34){ if(Math.abs(x-cx)<60*scale) continue; if(r()<0.62) pine(x,ridge(x,H*0.835,H*0.045,4.2)+5,(44+r()*46)*scale,'#267A72'); }
     /* front snowfield */
     var g2=lc.createLinearGradient(0,H*0.87,0,H);g2.addColorStop(0,'#FFFFFF');g2.addColorStop(1,'#F4F7FF');
     lc.fillStyle=g2;lc.beginPath();lc.moveTo(0,H);
     for(x=0;x<=W+step;x+=step)lc.lineTo(x,ridge(x,H*0.885,H*0.03,7.7));
     lc.lineTo(W,H);lc.closePath();lc.fill();
     /* a couple of near pines at the edges for depth */
-    pine(W*0.06,ridge(W*0.06,H*0.885,H*0.03,7.7)+8,120*scale,'#00227A');
-    pine(W*0.95,ridge(W*0.95,H*0.885,H*0.03,7.7)+8,140*scale,'#00227A');
+    pine(W*0.06,ridge(W*0.06,H*0.885,H*0.03,7.7)+8,120*scale,'#17534D');
+    pine(W*0.95,ridge(W*0.95,H*0.885,H*0.03,7.7)+8,140*scale,'#17534D');
     /* moonlight sparkle on the snow */
     for(var i=0;i<Math.floor(W/14);i++){var sx=r()*W, sy=ridge(sx,H*0.885,H*0.03,7.7)+6+r()*(H*0.08);
       lc.fillStyle='rgba(170,195,255,'+(0.25+r()*0.4)+')';lc.fillRect(sx,sy,1.4,1.4);}
