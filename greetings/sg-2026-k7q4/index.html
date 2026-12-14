@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Season's Greetings from SalesHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{--klein:#002FA7;--klein-deep:#001A66;--klein-mid:#1F4FCC;--sky:#EAF0FF;--ink:#0F1A3D;--muted:#5A6787;--white:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--sky)}
+  body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .hero{position:relative;overflow:hidden;min-height:80vh;display:flex;align-items:center;justify-content:center;text-align:center;
+    background:radial-gradient(1200px 640px at 50% 110%, var(--klein-mid) 0%, var(--klein) 45%, var(--klein-deep) 100%);color:var(--white);padding:96px 24px 130px}
+  .hero::after{content:"";position:absolute;inset:auto 0 -1px 0;height:130px;background:linear-gradient(to bottom, rgba(234,240,255,0), var(--sky))}
+  .ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.08);left:50%;top:50%;transform:translate(-50%,-50%)}
+  .ring.r1{width:780px;height:780px}
+  .ring.r2{width:1120px;height:1120px;border-color:rgba(255,255,255,.05)}
+  .snow{position:absolute;inset:0;pointer-events:none}
+  .flake{position:absolute;top:-12px;border-radius:50%;background:rgba(255,255,255,.75);animation:fall linear infinite}
+  @keyframes fall{to{transform:translate3d(var(--drift),110vh,0)}}
+  @media (prefers-reduced-motion: reduce){.flake{display:none}}
+  .hero-inner{position:relative;z-index:2;max-width:780px}
+  .sg-logo{display:block;margin:0 auto;height:64px;width:auto;max-width:320px}
+  .sg-fallback{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:26px}
+  .kicker{margin-top:34px;font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+  h1{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:clamp(42px,7.5vw,80px);line-height:1.04;letter-spacing:-.015em;margin-top:14px}
+  main{position:relative;z-index:3;max-width:680px;margin:-80px auto 0;padding:0 20px 56px}
+  .card{background:var(--white);border-radius:22px;padding:clamp(30px,5vw,56px);text-align:center;
+    box-shadow:0 30px 80px -30px rgba(0,47,167,.35),0 2px 0 rgba(0,47,167,.04)}
+  .card p{font-size:19px}
+  .card p+p{margin-top:16px}
+  .sign{margin-top:30px !important;font-family:"IBM Plex Serif",Georgia,serif;font-weight:500;font-size:22px !important;color:var(--klein);line-height:1.4}
+  footer{max-width:680px;margin:0 auto;padding:8px 20px 56px;text-align:center;color:var(--muted);font-size:14px}
+  footer .wm{font-weight:600;color:var(--klein);font-size:16px}
+  footer a{color:var(--klein);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<section class="hero" aria-label="Season's greetings">
+  <div class="ring r1"></div><div class="ring r2"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <img class="sg-logo" id="sgLogo"
+         src="https://www.safe-guardproducts.com/wp-content/uploads/2023/09/safe-guard-logo-white.svg"
+         alt="Safe-Guard Products International">
+    <div class="kicker">Season's Greetings</div>
+    <h1>Merry Christmas<br>&amp; Happy New Year</h1>
+  </div>
+</section>
+<main>
+  <article class="card">
+    <p>Thank you for a wonderful year working together. It has been a real privilege for all of us at SalesHub, including the team that tests your releases.</p>
+    <p>We wish you and your families a joyful holiday season and a healthy, happy New Year.</p>
+    <p class="sign">With warm wishes,<br>SalesHub</p>
+  </article>
+</main>
+<footer>
+  <div class="wm">SalesHub</div>
+  <div>SalesHub, LLC · 1853 Piedmont Rd NE, Suite 301, Marietta, GA 30066</div>
+  <div>1 (833) 733-2468 · <a href="mailto:support@saleshub.info">support@saleshub.info</a> · <a href="https://saleshub.info">saleshub.info</a></div>
+</footer>
+<script>
+  (function(){
+    var logo=document.getElementById('sgLogo');
+    function fallback(){var d=document.createElement('div');d.className='sg-fallback';d.textContent='Safe-Guard Products International';logo.replaceWith(d);}
+    if(logo){logo.addEventListener('error',fallback); if(logo.complete && logo.naturalWidth===0) fallback();}
+    var box=document.getElementById('snow'); if(!box) return;
+    for(var i=0;i<42;i++){
+      var f=document.createElement('span'); var s=2+Math.random()*4;
+      f.className='flake'; f.style.width=s+'px'; f.style.height=s+'px';
+      f.style.left=(Math.random()*100)+'%'; f.style.opacity=(.35+Math.random()*.55).toFixed(2);
+      f.style.setProperty('--drift',(Math.random()*80-40)+'px');
+      f.style.animationDuration=(9+Math.random()*10)+'s'; f.style.animationDelay=(-Math.random()*18)+'s';
+      box.appendChild(f);
+    }
+  })();
+</script>
+</body>
+</html>
