@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#001A66">
+<title>Season's Greetings from SalesHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{--klein:#002FA7;--klein-deep:#001A66;--night:#000C33;--klein-mid:#1F4FCC;--snow:#F4F7FF;--ink:#0F1A3D;--muted:#5A6787;--warm:#FFC56E;--white:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--snow)}
+  body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+
+  /* ---------- The night scene ---------- */
+  .scene{position:relative;overflow:hidden;height:100vh;height:100svh;min-height:560px;
+    background:linear-gradient(180deg,var(--night) 0%,var(--klein-deep) 38%,var(--klein) 72%,var(--klein-mid) 100%);color:var(--white)}
+  .scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #land{z-index:2}
+  #sky{z-index:3;pointer-events:none}
+
+  /* The moon */
+  .moon{position:absolute;z-index:1;right:12%;top:13%;width:clamp(70px,9vw,118px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 38% 36%,#FFFFFF 0%,#F3F6FF 45%,#D9E3FF 100%);box-shadow:0 0 24px 4px rgba(220,230,255,.35)}
+  .moon::before{content:"";position:absolute;inset:-160%;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(210,222,255,.30) 0%,rgba(143,176,255,.14) 22%,rgba(61,107,240,.06) 42%,rgba(61,107,240,0) 68%)}
+
+  .copy{position:absolute;z-index:4;left:0;right:0;top:clamp(28px,7vh,80px);text-align:center;padding:0 22px}
+  .copy > *{opacity:0;transform:translateY(14px);animation:rise 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+  .wordmark{font-weight:600;font-size:clamp(20px,3vh,26px);letter-spacing:-.01em;color:#fff;animation-delay:.2s !important}
+  .kicker{margin-top:clamp(14px,2.6vh,28px);font-family:"IBM Plex Serif",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(17px,min(2.2vw,2.6vh),22px);color:rgba(255,255,255,.88);animation-delay:.7s !important}
+  h1{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:clamp(36px,min(7vw,7.4vh),78px);line-height:1.04;letter-spacing:-.015em;margin-top:10px;
+    text-shadow:0 4px 40px rgba(0,12,51,.45);animation-delay:1.1s !important}
+  .note{display:block;max-width:560px;margin:clamp(24px,4.6vh,50px) auto 0;border-radius:20px;
+    background:#fff;color:var(--ink);
+    padding:clamp(18px,3.2vh,36px) clamp(20px,4vw,44px);font-size:clamp(16px,min(2vw,2.3vh),19px);line-height:1.6;
+    box-shadow:0 30px 80px -30px rgba(4,11,38,.75),0 0 0 6px rgba(255,255,255,.08);animation-delay:1.6s !important}
+  @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+    .note{background:rgba(255,255,255,.98);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  }
+  .note p{text-wrap:balance}
+  .note p+p{margin-top:.6em}
+  .note .sign{margin-top:clamp(12px,2.2vh,22px);font-family:"IBM Plex Serif",Georgia,serif;font-weight:500;font-size:1.18em;color:var(--klein);line-height:1.35}
+  @keyframes rise{to{opacity:1;transform:none}}
+  footer{position:absolute;z-index:5;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));padding:0 16px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+  footer .wm{font-weight:600;color:var(--klein)}
+  footer a{color:var(--klein);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer .br::after{content:","}
+  @media (max-width:640px){.kicker{font-size:17px;line-height:1.45} .kicker .kb{display:block} .note{padding:20px 20px;margin-top:22px} h1{font-size:clamp(34px,9.6vw,44px)} .moon{right:12%;top:70%;width:54px} footer{font-size:11.5px} footer .br{display:block} footer .br::after{content:""}}
+
+  @media (prefers-reduced-motion: reduce){
+    .copy > *{animation:none;opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<section class="scene" aria-label="Season's greetings">
+  <div class="moon" aria-hidden="true"></div>
+  <canvas id="land" aria-hidden="true"></canvas>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="copy">
+    <div class="wordmark">SalesHub</div>
+    <div class="kicker">Season's Greetings<span class="kb"> </span>from all of us at SalesHub</div>
+    <h1>Merry Christmas<br>&amp; Happy New Year</h1>
+    <article class="note">
+      <p>Thank you to our clients, partners and friends for a wonderful year. It has been a real privilege to work with you.</p>
+      <p>We wish you and your families a joyful holiday season and a healthy, happy New Year.</p>
+      <p class="sign">With warm wishes,<br>SalesHub</p>
+    </article>
+    
+  </div>
+  <footer>
+    <span class="wm">SalesHub, LLC</span> · 1853 Piedmont Rd NE, Suite 301<span class="br"></span> Marietta, GA 30066<br>
+    1 (833) 733-2468 · <a href="mailto:support@saleshub.info">support@saleshub.info</a> · <a href="https://saleshub.info">saleshub.info</a>
+  </footer>
+</section>
+
+<script>
+(function(){
+  var scene=document.querySelector('.scene'), land=document.getElementById('land'), sky=document.getElementById('sky');
+  var lc=land.getContext('2d'), sc=sky.getContext('2d');
+  var reduce=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,DPR=1, flakes=[], stars=[];
+
+  function rng(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
+  function ridge(x,base,amp,s){return base+amp*(Math.sin(x*0.0042+s)*0.6+Math.sin(x*0.011+s*2.1)*0.28+Math.sin(x*0.027+s*3.7)*0.12);}
+
+  function size(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=scene.clientWidth;H=scene.clientHeight;
+    [land,sky].forEach(function(c){c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);});
+    lc.setTransform(DPR,0,0,DPR,0,0);sc.setTransform(DPR,0,0,DPR,0,0);
+    drawLand();makeStars();makeFlakes();
+    if(reduce) frame(0,true);
+  }
+
+  /* ---------- Landscape: hills, snowy pines, one warm window ---------- */
+  function pine(x,g,h,c){c=c||'#002FA7';
+    var tiers=4;
+    lc.fillStyle=c;
+    lc.fillRect(x-h*0.035,g-h*0.14,h*0.07,h*0.16);
+    for(var i=0;i<tiers;i++){
+      var t=i/tiers, top=g-h*(0.32+0.68*(i+1)/tiers), base=g-h*(0.12+0.7*t), half=h*(0.36-0.07*i);
+      lc.fillStyle=c;
+      lc.beginPath();lc.moveTo(x,top);lc.lineTo(x+half,base);lc.lineTo(x-half,base);lc.closePath();lc.fill();
+      lc.fillStyle='rgba(244,247,255,.92)';
+      lc.beginPath();lc.moveTo(x,top);lc.lineTo(x+half*0.46,top+(base-top)*0.46);
+      lc.quadraticCurveTo(x,top+(base-top)*0.58,x-half*0.46,top+(base-top)*0.46);lc.closePath();lc.fill();
+    }
+  }
+  function cabin(x,g,s){
+    var glow=lc.createRadialGradient(x,g-s*0.4,0,x,g-s*0.4,s*2.6);
+    glow.addColorStop(0,'rgba(255,197,110,.45)');glow.addColorStop(1,'rgba(255,197,110,0)');
+    lc.fillStyle=glow;lc.beginPath();lc.arc(x,g-s*0.4,s*2.6,0,Math.PI*2);lc.fill();
+    lc.fillStyle='#0A2066';lc.fillRect(x-s*0.6,g-s*0.75,s*1.2,s*0.8);
+    lc.fillStyle='#0A2066';lc.fillRect(x+s*0.25,g-s*1.35,s*0.16,s*0.4);
+    lc.fillStyle='#F4F7FF';lc.beginPath();lc.moveTo(x-s*0.78,g-s*0.7);lc.lineTo(x,g-s*1.25);lc.lineTo(x+s*0.78,g-s*0.7);
+    lc.lineTo(x+s*0.6,g-s*0.62);lc.lineTo(x,g-s*1.05);lc.lineTo(x-s*0.6,g-s*0.62);lc.closePath();lc.fill();
+    lc.fillStyle='#FFC56E';lc.fillRect(x-s*0.32,g-s*0.52,s*0.24,s*0.24);lc.fillRect(x+s*0.1,g-s*0.52,s*0.24,s*0.24);
+  }
+  function drawLand(){
+    lc.clearRect(0,0,W,H);
+    var r=rng(20261225), x, step=6;
+    var scale=Math.max(0.7,Math.min(1.25,W/1100));
+    /* far ridge */
+    lc.fillStyle='rgba(150,175,245,.28)';lc.beginPath();lc.moveTo(0,H);
+    for(x=0;x<=W+step;x+=step)lc.lineTo(x,ridge(x,H*0.76,H*0.05,1.3));
+    lc.lineTo(W,H);lc.closePath();lc.fill();
+    /* far pines */
+    for(x=10;x<W;x+=18+r()*40){ if(r()<0.55) pine(x,ridge(x,H*0.76,H*0.05,1.3)+4,(26+r()*22)*scale*0.8,'rgba(111,174,166,.85)'); }
+    /* mid ridge */
+    var g1=lc.createLinearGradient(0,H*0.78,0,H);g1.addColorStop(0,'#D6E2FF');g1.addColorStop(1,'#B9CCFA');
+    lc.fillStyle=g1;lc.beginPath();lc.moveTo(0,H);
+    for(x=0;x<=W+step;x+=step)lc.lineTo(x,ridge(x,H*0.835,H*0.045,4.2));
+    lc.lineTo(W,H);lc.closePath();lc.fill();
+    /* cabin with warm windows: the gratitude in the cold */
+    var cx=W*(W<640?0.2:0.24); cabin(cx,ridge(cx,H*0.835,H*0.045,4.2)+3,30*scale);
+    /* mid pines (clustered, leaving room around the cabin) */
+    for(x=8;x<W;x+=14+r()*34){ if(Math.abs(x-cx)<60*scale) continue; if(r()<0.62) pine(x,ridge(x,H*0.835,H*0.045,4.2)+5,(44+r()*46)*scale,'#1D635C'); }
+    /* front snowfield */
+    var g2=lc.createLinearGradient(0,H*0.87,0,H);g2.addColorStop(0,'#FFFFFF');g2.addColorStop(1,'#F4F7FF');
+    lc.fillStyle=g2;lc.beginPath();lc.moveTo(0,H);
+    for(x=0;x<=W+step;x+=step)lc.lineTo(x,ridge(x,H*0.885,H*0.03,7.7));
+    lc.lineTo(W,H);lc.closePath();lc.fill();
+    /* a couple of near pines at the edges for depth */
+    pine(W*0.06,ridge(W*0.06,H*0.885,H*0.03,7.7)+8,120*scale,'#103F3A');
+    pine(W*0.95,ridge(W*0.95,H*0.885,H*0.03,7.7)+8,140*scale,'#103F3A');
+    /* moonlight sparkle on the snow */
+    for(var i=0;i<Math.floor(W/14);i++){var sx=r()*W, sy=ridge(sx,H*0.885,H*0.03,7.7)+6+r()*(H*0.08);
+      lc.fillStyle='rgba(170,195,255,'+(0.25+r()*0.4)+')';lc.fillRect(sx,sy,1.4,1.4);}
+  }
+
+  /* ---------- Stars and snowfall ---------- */
+  function makeStars(){
+    var r=rng(7);stars=[];
+    var n=Math.floor(W*H/9000);
+    for(var i=0;i<n;i++)stars.push({x:r()*W,y:r()*H*0.6,s:r()*1.2+0.3,p:r()*6.28,f:0.6+r()*1.6});
+  }
+  function flake(top){
+    var z=Math.random(); z=z*z;               /* most flakes far, a few near */
+    var big=z>0.82;
+    return {x:Math.random()*W, y:top?-20:Math.random()*H, z:z,
+      r:big?(5+Math.random()*7):(0.6+z*3.2), crystal:big&&Math.random()<0.7,
+      vy:0.25+z*1.25, ph:Math.random()*6.28, fr:0.4+Math.random()*0.9,
+      rot:Math.random()*6.28, vr:(Math.random()-.5)*0.02};
+  }
+  function makeFlakes(){
+    flakes=[];var n=Math.min(320,Math.floor(W*H/5200));
+    for(var i=0;i<n;i++)flakes.push(flake(false));
+  }
+  function crystal(f,a){
+    sc.save();sc.translate(f.x,f.y);sc.rotate(f.rot);
+    sc.strokeStyle='rgba(255,255,255,'+a+')';sc.lineWidth=Math.max(0.8,f.r*0.12);sc.lineCap='round';
+    for(var k=0;k<6;k++){
+      sc.rotate(Math.PI/3);sc.beginPath();
+      sc.moveTo(0,0);sc.lineTo(0,-f.r);
+      sc.moveTo(0,-f.r*0.55);sc.lineTo(-f.r*0.28,-f.r*0.8);sc.moveTo(0,-f.r*0.55);sc.lineTo(f.r*0.28,-f.r*0.8);
+      sc.stroke();
+    }
+    sc.restore();
+  }
+  var wind=0, windT=0, last=0, t=0;
+  scene.addEventListener('pointermove',function(e){var b=scene.getBoundingClientRect();windT=((e.clientX-b.left)/b.width-0.5)*1.6;});
+  scene.addEventListener('pointerleave',function(){windT=0;});
+
+  function frame(now,still){
+    var dt=still?1:Math.min(3,(now-last)/16.67||1);last=now;t+=dt*0.016;
+    wind+=(windT+Math.sin(t*0.23)*0.35-wind)*0.02*dt;
+    sc.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){var s=stars[i];
+      var a=still?0.6:0.35+0.45*(0.5+0.5*Math.sin(t*s.f+s.p));
+      sc.fillStyle='rgba(235,242,255,'+a.toFixed(3)+')';sc.beginPath();sc.arc(s.x,s.y,s.s,0,6.283);sc.fill();}
+    for(var j=0;j<flakes.length;j++){var f=flakes[j];
+      if(!still){
+        f.y+=f.vy*dt; f.x+=(Math.sin(t*f.fr+f.ph)*0.35+wind)*(0.3+f.z)*dt; f.rot+=f.vr*dt;
+        if(f.y>H+20){flakes[j]=flake(true);continue;}
+        if(f.x>W+20)f.x=-20; else if(f.x<-20)f.x=W+20;
+      }
+      var a=0.3+0.65*f.z;
+      if(f.crystal){crystal(f,Math.min(0.9,a));}
+      else if(f.r>3){var g=sc.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);
+        g.addColorStop(0,'rgba(255,255,255,'+(a*0.9).toFixed(3)+')');g.addColorStop(1,'rgba(255,255,255,0)');
+        sc.fillStyle=g;sc.beginPath();sc.arc(f.x,f.y,f.r,0,6.283);sc.fill();}
+      else{sc.fillStyle='rgba(255,255,255,'+a.toFixed(3)+')';sc.beginPath();sc.arc(f.x,f.y,f.r,0,6.283);sc.fill();}
+    }
+    if(!still)requestAnimationFrame(frame);
+  }
+
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(size,150);});
+  size();
+  if(!reduce)requestAnimationFrame(function(n){last=n;frame(n);});
+})();
+
+/* ---------- "We Wish You a Merry Christmas" (traditional carol): bouncy waltz piano with sleigh bells ---------- */
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+  var NM={C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,Bb:10,B:11};
+  function m(n){var x=n.match(/^([A-G][#b]?)(\d)$/);return NM[x[1]]+12*(+x[2]+1);}
+  function ms(a){return a.split(' ').map(m);}
+
+  /* melody: [note, beats], 3/4, pickup of one beat */
+  var A=[['D4',1],['G4',1],['G4',.5],['A4',.5],['G4',.5],['F#4',.5],['E4',1],['E4',1],['E4',1],
+    ['A4',1],['A4',.5],['B4',.5],['A4',.5],['G4',.5],['F#4',1],['D4',1],['D4',1],
+    ['B4',1],['B4',.5],['C5',.5],['B4',.5],['A4',.5],['G4',1],['E4',1],['D4',.5],['D4',.5],
+    ['E4',1],['A4',1],['F#4',1],['G4',2]];
+  var B=[['D4',1],['G4',1],['G4',1],['G4',1],['F#4',2],['F#4',1],['G4',1],['F#4',1],['E4',1],['D4',2],['A4',1],
+    ['B4',1],['A4',1],['G4',1],['D5',1],['D4',1],['D4',.5],['D4',.5],['E4',1],['A4',1],['F#4',1],['G4',2]];
+  /* harmony per bar: [bass, chord] or split bar [[bass,chord],[bass,chord]] (beats 1-2 / beat 3) */
+  var G=['G2','G3 B3 D4'],C=['C3','G3 C4 E4'],A7=['A2','C#4 E4 G4'],D7=['D3','F#3 A3 C4'],B7=['B2','A3 B3 D#4'],
+      Em=['E3','G3 B3 E4'],D=['D3','F#3 A3 D4'],Am=['A2','A3 C4 E4'];
+  var hA=[G,C,A7,D7,B7,Em,[C,D7],G], hB=[G,D,Em,D,G,C,[Am,D7],G];
+
+  var BPM=150, BEAT=60/BPM, ev=[], T=0;
+  function section(mel,harm,o){
+    o=o||{}; var tr=o.tr||0, t=T;
+    mel.forEach(function(n){
+      var on=((t-T)-1)%3===0;
+      ev.push({k:'p',t:t,m:m(n[0])+tr+(o.up?12:0),d:n[1],v:on?.95:.72});
+      if(o.oct)ev.push({k:'p',t:t,m:m(n[0])+tr+24,d:n[1],v:on?.45:.32});
+      t+=n[1];
+    });
+    harm.forEach(function(h,i){
+      var b=T+1+i*3, parts=Array.isArray(h[0])?h:[h,h];
+      ev.push({k:'p',t:b,m:m(parts[0][0])+tr,d:1,v:.7});
+      ev.push({k:'c',t:b+1,ns:ms(parts[0][1]).map(function(x){return x+tr;}),v:.42});
+      ev.push({k:'c',t:b+2,ns:ms(parts[1][1]).map(function(x){return x+tr;}),v:.42,b:parts[1]!==parts[0]?m(parts[1][0])+tr:null});
+      if(o.bells){ev.push({k:'j',t:b,v:.55});ev.push({k:'j',t:b+1,v:.3});ev.push({k:'j',t:b+1.5,v:.2});ev.push({k:'j',t:b+2,v:.3});ev.push({k:'j',t:b+2.5,v:.2});}
+    });
+    T=t;
+  }
+  section(A,hA);                       /* 1: simple and warm */
+  section(A,hA,{oct:1,bells:1});       /* 2: sparkle on top, sleigh bells join */
+  section(B,hB,{oct:1,bells:1});       /* 3: "Good tidings..." */
+  section(A,hA,{tr:2,oct:1,bells:1});  /* 4: lift up a key for the big finish */
+  /* finale: rolled A major chord up the keyboard, then a bell shake */
+  ms('A2 E3 A3 C#4 E4 A4 C#5 E5 A5').forEach(function(x,i){ev.push({k:'p',t:T+i*0.12,m:x,d:3,v:.6+i*.03});});
+  ev.push({k:'j',t:T,v:.7});ev.push({k:'j',t:T+.5,v:.5});ev.push({k:'j',t:T+1,v:.35});
+  var LEN=T+5; ev.sort(function(a,b){return a.t-b.t;});
+
+  var ctx, master, wet, bufs={}, keys=[], noise, idx=0, loop=0, start=0, timer=null, started=false, ready=false;
+  function setup(){
+    ctx=new AC();
+    var comp=ctx.createDynamicsCompressor(); comp.threshold.value=-16; comp.ratio.value=4; comp.attack.value=.005; comp.release.value=.2; comp.connect(ctx.destination);
+    master=ctx.createGain(); master.gain.value=0; master.connect(comp);
+    var len=ctx.sampleRate*2.2, ir=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(var c=0;c<2;c++){var d=ir.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
+    var rev=ctx.createConvolver(); rev.buffer=ir; wet=ctx.createGain(); wet.gain.value=.22; wet.connect(rev); rev.connect(master);
+    noise=ctx.createBuffer(1,ctx.sampleRate*.4,ctx.sampleRate); var nd=noise.getChannelData(0); for(var j=0;j<nd.length;j++)nd[j]=Math.random()*2-1;
+  }
+  function b64(s){var bin=atob(s.split(',')[1]),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer;}
+  function load(){
+    var src=window.SH_PIANO||{}, names=Object.keys(src), left=names.length;
+    names.forEach(function(k){
+      var done=function(buf){bufs[k]=buf; if(--left===0){keys=Object.keys(bufs).map(Number).sort(function(a,b){return a-b;});ready=true;begin();}};
+      var p=ctx.decodeAudioData(b64(src[k]),done,function(){if(--left===0){keys=Object.keys(bufs).map(Number);ready=keys.length>0;begin();}});
+      if(p&&p.catch)p.catch(function(){});
+    });
+  }
+  function note(mm,t,dur,vel){
+    var best=keys[0]; for(var i=0;i<keys.length;i++)if(Math.abs(keys[i]-mm)<Math.abs(best-mm))best=keys[i];
+    var s=ctx.createBufferSource(); s.buffer=bufs[best]; s.playbackRate.value=Math.pow(2,(mm-best)/12);
+    var g=ctx.createGain(), end=t+Math.max(.18,dur);
+    g.gain.setValueAtTime(vel,t); g.gain.setValueAtTime(vel,end); g.gain.exponentialRampToValueAtTime(.001,end+.35);
+    var pan=ctx.createStereoPanner?ctx.createStereoPanner():null;
+    s.connect(g); if(pan){pan.pan.value=Math.max(-.5,Math.min(.5,(mm-62)/40));g.connect(pan);pan.connect(master);pan.connect(wet);} else {g.connect(master);g.connect(wet);}
+    s.start(t); s.stop(end+.4);
+  }
+  function jingle(t,v){
+    for(var i=0;i<4;i++){
+      var s=ctx.createBufferSource(); s.buffer=noise; var f=ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=7000+Math.random()*4000; f.Q.value=6;
+      var g=ctx.createGain(), at=t+i*.012+Math.random()*.008;
+      g.gain.setValueAtTime(0,at); g.gain.linearRampToValueAtTime(v*.55,at+.003); g.gain.exponentialRampToValueAtTime(.001,at+.12+Math.random()*.08);
+      s.connect(f); f.connect(g); g.connect(master); g.connect(wet); s.start(at,Math.random()*.2); s.stop(at+.25);
+    }
+  }
+  function tick(){
+    var ahead=ctx.currentTime+.3;
+    while(true){
+      var e=ev[idx], at=start+(loop*LEN+e.t)*BEAT; if(at>ahead)break;
+      if(e.k==='p')note(e.m,at,e.d*BEAT*.92,e.v*.55);
+      else if(e.k==='c'){e.ns.forEach(function(x){note(x,at,BEAT*.32,e.v*.5);}); if(e.b)note(e.b,at,BEAT*.8,.38);}
+      else jingle(at,e.v);
+      if(++idx>=ev.length){idx=0;loop++;}
+    }
+  }
+  function begin(){
+    if(started||!ready||ctx.state!=='running')return; started=true;
+    start=ctx.currentTime+.15; idx=0; loop=0;
+    master.gain.setValueAtTime(0,ctx.currentTime); master.gain.linearRampToValueAtTime(2.2,ctx.currentTime+1.2);
+    timer=setInterval(tick,50); tick();
+  }
+  function wake(){ if(document.hidden)return; var r=ctx.resume(); if(r&&r.then)r.then(begin); else begin(); }
+  setup(); ctx.onstatechange=begin;
+  var s=document.createElement('script'); s.src='piano.js'; s.async=true; s.onload=load; document.head.appendChild(s);
+  wake();
+  ['pointerdown','touchend','click','keydown'].forEach(function(evn){
+    window.addEventListener(evn,function(){ if(ctx.state!=='running')wake(); },{passive:true});
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){ if(ctx.state==='running')ctx.suspend(); } else if(started){ ctx.resume(); } else { wake(); }
+  });
+})();
+</script>
+</body>
+</html>
