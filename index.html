@@ -125,6 +125,8 @@ h2{font-size:38px;line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .svc .card a{display:inline-block;margin-top:14px;font-weight:700;color:var(--k);text-decoration:none;font-size:15px}
 .prod{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;background:linear-gradient(135deg,var(--mid),var(--k));color:#fff;border-radius:22px;padding:40px}
 .prod p{color:#D6E0FA;margin:12px 0 20px}
+.prods{display:grid;grid-template-columns:1fr 1fr;gap:20px}.prods .prod{display:flex;flex-direction:column;align-items:flex-start;gap:0}.prods .prod h3{font-size:26px;color:#fff}.prods .prod .btn{margin-top:auto}.prod.ta{background:linear-gradient(135deg,#381339,#7F3D86)}.prod.ta p{color:#EBDDEE}#products{scroll-margin-top:60px}
+@media(max-width:760px){.prods{grid-template-columns:1fr}.prods .prod{padding:28px}}
 .prod .s{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .prod .s div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px;font-size:14px}
 .prod .s b{display:block;font-size:20px;color:var(--lb)}
@@ -182,7 +184,7 @@ section{position:relative}
 
 <div class="proof"><div class="wrap">
  <div><span class="pi">SF</span><span><b>Salesforce partner</b>since 2018</span></div>
- <div><span class="pi">GA</span><span><b>Certified MBE</b>NMSDC, minority owned</span></div>
+ <div><span class="pi">GA</span><span><b>Minority-owned</b>small business</span></div>
  <div><span class="pi">3</span><span><b>Delivery centers</b>Marietta GA, Bangladesh, India</span></div>
  <div><span class="pi">10</span><span><b>Top 10 Asian American Business</b>USPAACC, 2024</span></div>
 </div></div>
@@ -195,7 +197,7 @@ section{position:relative}
   <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>QA and test automation</h3><p>Dedicated QA pods for regression, UAT and automation, on a fixed monthly fee. Our most requested service.</p><a href="/offshore-delivery-pod">QA pods &rarr;</a></div>
   <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Managed IT and data</h3><p>Admin support, data integration and data quality, and program management for teams that need extra hands.</p><a href="/it-managed-services">IT services &rarr;</a></div>
   <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"/></svg></div><h3>Salesforce Managed Services (AMS)</h3><p>Run and improve your org: admin, fixes, releases and monthly enhancements under one fixed monthly fee, with service levels and monthly reporting.</p><a href="/salesforce-services">Managed services &rarr;</a></div>
-  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-6 10 6"/></svg></div><h3>Government</h3><p>Certified minority-owned small business. Purchase through Carahsoft or work with us as a subcontractor.</p><a href="/government-services">Government &rarr;</a></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-6 10 6"/></svg></div><h3>Government</h3><p>Minority-owned small business. Purchase through Carahsoft or work with us as a subcontractor.</p><a href="/government-services">Government &rarr;</a></div>
  </div>
 </div></section>
 
@@ -276,10 +278,17 @@ section{position:relative}
 </div></section>
 
 
-<section class="tint" style="padding-top:20px"><div class="wrap">
- <div class="prod">
-  <div><span class="eyebrow">Our product</span><h2 style="color:#fff">NPS Survey CX OS for Salesforce</h2><p>We also build the customer feedback app that runs inside Salesforce: surveys, close-the-loop follow-up and AI insights. Rated 5.0 on AppExchange.</p><a class="btn o" href="https://www.npssurveys.com">Visit npssurveys.com</a></div>
-  <div class="s"><div><b>5.0</b>AppExchange rating</div><div><b>15 days</b>free trial</div><div><b>100%</b>native to Salesforce</div><div><b>Passed</b>security review</div></div>
+<section class="tint" id="products" style="padding-top:20px"><div class="wrap">
+ <div class="sh"><span class="eyebrow">Our products</span><h2>Two apps we build for Salesforce</h2></div>
+ <div class="prods">
+  <div class="prod">
+   <h3>NPS Survey CX OS</h3><p>Customer feedback inside Salesforce: surveys, follow-up on every unhappy answer, and AI insights. Rated 5.0 on AppExchange, with a 15-day free trial.</p>
+   <a class="btn o" href="https://www.npssurveys.com">Visit npssurveys.com</a>
+  </div>
+  <div class="prod ta">
+   <h3>TracAnything</h3><p>Financial planning inside Salesforce: budgets, forecasts and actuals, with people and projects in the same plan.</p>
+   <a class="btn o" href="https://www.tracanything.com">Visit tracanything.com</a>
+  </div>
  </div>
 </div></section>
 
